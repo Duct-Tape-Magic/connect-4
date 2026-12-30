@@ -1,0 +1,56 @@
+:root {
+  color-scheme: light dark;
+  --bg: #eaeef7; --ink: #17213f; --soft: #56608029; --muted: #505b7c;
+  --board: #2c4fb3; --rim: #203c8e; --you: #d9304f; --you-mark: #b01f3c;
+  --bot: #f4b81c; --bot-mark: #cf940a; --card: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #111729; --ink: #edf1fc; --soft: #a9b6dd30; --muted: #a9b4d3; --board: #3459c4; --rim: #24429a; --card: #222c49; }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100dvh; display: grid; place-items: center;
+  background: var(--bg); color: var(--ink);
+  font: 500 16px/1.4 ui-rounded, "SF Pro Rounded", "Hiragino Maru Gothic ProN", Quicksand, Nunito, system-ui, sans-serif;
+}
+main { width: min(94vw, 620px, max(280px, calc((100dvh - 250px) * .989))); padding: 14px 0; }
+header, .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+h1 { margin: 0; font-size: 1.6rem; font-weight: 800; letter-spacing: -.02em; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.levels { border: 0; margin: 0; padding: 4px; display: flex; border-radius: 12px; background: var(--soft); }
+.levels label { position: relative; cursor: pointer; }
+.levels input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.levels span { display: block; padding: 7px 14px; border-radius: 9px; }
+.levels input:checked + span { background: var(--card); font-weight: 700; box-shadow: 0 1px 3px #0003; }
+
+#status { margin: 14px 0 0; min-height: 1.4em; font-size: 1.15rem; font-weight: 700; text-align: center; }
+
+#board { position: relative; }
+#board svg { display: block; width: 100%; height: auto; }
+.face { fill: var(--board); }
+.rim { fill: none; stroke: var(--rim); stroke-width: 5; }
+.you { fill: var(--you); } .you-mark { fill: none; stroke: var(--you-mark); stroke-width: 6; }
+.bot { fill: var(--bot); } .bot-mark { fill: var(--bot-mark); }
+.win { fill: none; stroke: #fff; stroke-width: 9; animation: ring .3s ease-out backwards; }
+@keyframes ring { from { opacity: 0; stroke-width: 26; } }
+#preview { opacity: 0; transition: opacity .12s; }
+#preview.on { opacity: 1; }
+
+#columns { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(7, 1fr); }
+#columns button { all: unset; cursor: pointer; border-radius: 14px; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+#columns button[aria-disabled="true"] { cursor: default; }
+#columns button:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; }
+
+.bar { margin-top: 14px; }
+.actions { display: flex; gap: 8px; }
+button, select { font: inherit; color: inherit; }
+.actions button { border: 0; border-radius: 11px; padding: 10px 16px; font-weight: 700; cursor: pointer; background: var(--ink); color: var(--bg); }
+.actions .quiet { background: var(--soft); color: var(--ink); }
+.actions button:disabled { opacity: .45; cursor: default; }
+.first { color: var(--muted); }
+select { margin-left: 6px; padding: 8px; border-radius: 10px; border: 1px solid var(--soft); background: var(--card); color: var(--ink); }
+.tally { margin: 12px 0 0; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tally button { border: 0; background: none; padding: 4px; text-decoration: underline; cursor: pointer; }
+:is(.actions button, select, .tally button):focus-visible, .levels input:focus-visible + span { outline: 3px solid var(--board); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }

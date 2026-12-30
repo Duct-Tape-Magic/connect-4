@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect 4</title>
+<meta name="description" content="Play Connect 4 against an easy, medium or hard bot.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23233f8f'/><circle cx='10' cy='10' r='5' fill='%23f4b81c'/><circle cx='22' cy='10' r='5' fill='%23d9304f'/><circle cx='10' cy='22' r='5' fill='%23d9304f'/><circle cx='22' cy='22' r='5' fill='%23f4b81c'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Connect 4</h1>
+    <fieldset class="levels">
+      <legend class="sr">Bot difficulty</legend>
+      <label><input type="radio" name="level" value="easy"><span>Easy</span></label>
+      <label><input type="radio" name="level" value="medium"><span>Medium</span></label>
+      <label><input type="radio" name="level" value="hard"><span>Hard</span></label>
+    </fieldset>
+  </header>
+
+  <p id="status" role="status" aria-live="polite"></p>
+
+  <div id="board">
+    <svg viewBox="0 0 700 708" aria-hidden="true">
+      <defs>
+        <mask id="holes"><rect x="0" y="100" width="700" height="608" fill="#fff"/><g id="hole-cuts" fill="#000"></g></mask>
+        <g id="disc-0"><circle r="44" class="you"/><circle r="29" class="you-mark"/></g>
+        <g id="disc-1"><circle r="44" class="bot"/><path class="bot-mark" d="M0-24 24 0 0 24-24 0Z"/></g>
+      </defs>
+      <g id="preview"><use href="#disc-0"/></g>
+      <g id="discs"></g>
+      <rect class="face" x="0" y="100" width="700" height="608" rx="26" mask="url(#holes)"/>
+      <g id="rims"></g>
+      <g id="win"></g>
+    </svg>
+    <div id="columns"></div>
+  </div>
+
+  <div class="bar">
+    <div class="actions">
+      <button id="new" type="button">New game</button>
+      <button id="undo" type="button" class="quiet">Undo</button>
+    </div>
+    <label class="first">First move
+      <select id="first"><option value="you">You</option><option value="bot">Bot</option><option value="alternate">Take turns</option></select>
+    </label>
+  </div>
+
+  <p class="tally"><span id="tally"></span> <button id="reset" type="button">Reset</button></p>
+</main>
+<script src="engine.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
