@@ -50,7 +50,8 @@ button, select { font: inherit; color: inherit; }
 .actions button:disabled { opacity: .45; cursor: default; }
 .first { color: var(--muted); }
 select { margin-left: 6px; padding: 8px; border-radius: 10px; border: 1px solid var(--soft); background: var(--card); color: var(--ink); }
-.tally { margin: 12px 0 0; color: var(--muted); font-variant-numeric: tabular-nums; }
-.tally button { border: 0; background: none; padding: 4px; text-decoration: underline; cursor: pointer; }
+.tally { margin: 8px 0 0; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tally button { border: 0; background: none; padding: 4px 2px; text-decoration: underline; cursor: pointer; }
 :is(.actions button, select, .tally button):focus-visible, .levels input:focus-visible + span { outline: 3px solid var(--board); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+@media (max-width: 480px) { header .levels span { padding: 7px 11px; } h1 { font-size: 1.4rem; } .tally { font-size: .92rem; } }
